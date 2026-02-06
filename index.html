@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài tập 19 - TODO MATRIX</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <aside class="info">
+      <img src="avartar.png" alt="Avatar" />
+      <h2>Nguyễn Thành Phát</h2>
+      <p>MSSV: <strong id="mssv">231A010406</strong></p>
+    </aside>
+
+    <section class="board">
+      <h1>TODO MATRIX</h1>
+
+      <form id="taskForm">
+        <input type="text" id="taskName" placeholder="Tên công việc..." required />
+        <select id="priority">
+          <option value="1">1 - Quan trọng & Khẩn cấp</option>
+          <option value="2">2 - Quan trọng / Không khẩn cấp</option>
+          <option value="3">3 - Không quan trọng / Khẩn cấp</option>
+          <option value="4">4 - Không quan trọng / Không khẩn cấp</option>
+        </select>
+        <button type="submit">Thêm</button>
+      </form>
+
+      <div class="matrix">
+        <div class="box" id="p1">
+          <h3>Quan trọng & Khẩn cấp</h3>
+        </div>
+        <div class="box" id="p2">
+          <h3>Quan trọng - Không khẩn cấp</h3>
+        </div>
+        <div class="box" id="p3">
+          <h3>Không quan trọng - Khẩn cấp</h3>
+        </div>
+        <div class="box" id="p4">
+          <h3>Không quan trọng - Không khẩn cấp</h3>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
