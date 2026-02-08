@@ -1,0 +1,200 @@
+/* RESET CƠ BẢN */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BODY */
+body {
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: linear-gradient(135deg, #f0f4ff, #fdfbfb);
+  color: #333;
+  min-height: 100vh;
+  padding: 30px;
+}
+
+/* TIÊU ĐỀ */
+h1, h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #2c3e50;
+}
+
+/* MENU CHUẨN ĐỒNG BỘ */
+nav {
+  background: white;
+  padding: 14px;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+nav a {
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: #e8f0fe;
+  color: #2c3e50;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  background: #dbe7fd;
+}
+
+/* CONTAINER CHUNG */
+.container {
+  max-width: 800px;
+  margin: auto;
+  background: #fff;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* BUTTON */
+button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #27ae60;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #219150;
+  transform: scale(1.05);
+}
+
+/* INPUT & TEXTAREA */
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: #3498db;
+}
+
+/* ===== BÀI 1: CAROUSEL ===== */
+.carousel {
+  max-width: 700px;
+  margin: auto;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.controls {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.controls button {
+  margin: 0 5px;
+  background: #8e44ad;
+}
+
+.controls button:hover {
+  background: #732d91;
+}
+
+/* ===== BÀI 2: TODO LIST ===== */
+.task {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 10px;
+  align-items: center;
+  background: #f7f9fc;
+  padding: 10px 15px;
+  margin: 8px 0;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.task:hover {
+  background: #eef3ff;
+}
+
+.task button {
+  background: #e74c3c;
+}
+
+.task button:hover {
+  background: #c0392b;
+}
+
+/* ===== BÀI 3: GAME ===== */
+#message {
+  text-align: center;
+  font-size: 18px;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+#count {
+  text-align: center;
+  color: #555;
+}
+
+/* PHÁO HOA */
+.firework {
+  width: 14px;
+  height: 14px;
+  background: radial-gradient(circle, #ff7675, #d63031);
+  border-radius: 50%;
+  margin: 30px auto;
+  animation: boom 1s infinite;
+}
+
+@keyframes boom {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(6);
+    opacity: 0;
+  }
+}
+
+/* ABOUT */
+img {
+  display: block;
+  margin: 20px auto;
+  border-radius: 50%;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+/* CONTACT FORM */
+form {
+  max-width: 500px;
+  margin: auto;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  nav a {
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+
+  .task {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  button {
+    width: 100%;
+  }
+}

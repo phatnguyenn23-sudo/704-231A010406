@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Bài tập 1 - Carousel</title>
+
+<style>
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BODY */
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #e0eafc, #cfdef3);
+  min-height: 100vh;
+}
+
+/* MENU */
+nav {
+  background: #2c3e50;
+  padding: 12px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: #3498db;
+  transition: 0.3s;
+  font-size: 14px;
+}
+
+nav a:hover {
+  background: #1abc9c;
+}
+
+/* CONTAINER */
+.container {
+  max-width: 900px;
+  margin: 30px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* TIÊU ĐỀ */
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #2c3e50;
+}
+
+/* CAROUSEL */
+.carousel {
+  width: 90%;
+  max-width: 600px;
+  overflow: hidden;
+  margin: auto;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.slides {
+  display: flex;
+  transition: transform 0.5s ease;
+}
+
+.slides img {
+  width: 100%;
+}
+
+/* BUTTON */
+.controls {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.controls button {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #9b59b6;
+  color: white;
+  cursor: pointer;
+  margin: 0 5px;
+  transition: 0.3s;
+}
+
+.controls button:hover {
+  background: #8e44ad;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .carousel {
+    max-width: 100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+<nav>
+  <a href="index.html">Trang chủ</a>
+  <a href="baitap1.html">Bài tập 1</a>
+  <a href="baitap2.html">Bài tập 2</a>
+  <a href="baitap3.html">Bài tập 3</a>
+  <a href="https://phatnguyenn23-sudo.github.io/baitap21/" target="_blank">Bài tập 21</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+</nav>
+<div class="container">
+  <h2>Bài tập 1 – Carousel hình ảnh</h2>
+
+  <div class="carousel">
+    <div class="slides" id="slides">
+      <img src="https://picsum.photos/600/300?1">
+      <img src="https://picsum.photos/600/300?2">
+      <img src="https://picsum.photos/600/300?3">
+      <img src="https://picsum.photos/600/300?4">
+      <img src="https://picsum.photos/600/300?5">
+      <img src="https://picsum.photos/600/300?6">
+    </div>
+  </div>
+
+  <div class="controls">
+    <button onclick="prev()">Prev</button>
+    <button onclick="next()">Next</button>
+  </div>
+</div>
+
+<script>
+let index = 0;
+const slides = document.getElementById("slides");
+const total = slides.children.length;
+let timer;
+
+function updateSlide() {
+  slides.style.transform = `translateX(-${index * 100}%)`;
+}
+
+function next() {
+  index = (index + 1) % total;
+  updateSlide();
+}
+
+function prev() {
+  index = (index - 1 + total) % total;
+  updateSlide();
+}
+
+function startAuto() {
+  timer = setInterval(next, 3000);
+}
+
+function stopAuto() {
+  clearInterval(timer);
+}
+
+// UX tốt hơn
+slides.addEventListener("mouseenter", stopAuto);
+slides.addEventListener("mouseleave", startAuto);
+
+startAuto();
+</script>
+
+</body>
+</html>

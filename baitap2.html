@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Bài tập 2 - Todo List</title>
+
+<style>
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BODY */
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #fdfbfb, #ebedee);
+  min-height: 100vh;
+}
+
+/* MENU */
+nav {
+  background: #2c3e50;
+  padding: 12px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: #3498db;
+  transition: 0.3s;
+  font-size: 14px;
+}
+
+nav a:hover {
+  background: #1abc9c;
+}
+
+/* CONTAINER */
+.container {
+  max-width: 450px;
+  margin: 30px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* TITLE */
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #2c3e50;
+}
+
+/* INPUT + BUTTON */
+input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-bottom: 10px;
+}
+
+button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #27ae60;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #219150;
+}
+
+/* TASK ITEM */
+.task {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 10px;
+  align-items: center;
+  background: #f7f9fc;
+  padding: 10px 15px;
+  margin-top: 8px;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.task:hover {
+  background: #eef3ff;
+}
+
+.task button {
+  background: #e67e22;
+}
+
+.task button:last-child {
+  background: #e74c3c;
+}
+
+.task button:hover {
+  opacity: 0.85;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .task {
+    grid-template-columns: 1fr;
+  }
+
+  button {
+    width: 100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+<nav>
+  <a href="index.html">Trang chủ</a>
+  <a href="baitap1.html">Bài tập 1</a>
+  <a href="baitap2.html">Bài tập 2</a>
+  <a href="baitap3.html">Bài tập 3</a>
+  <a href="https://phatnguyenn23-sudo.github.io/baitap21/" target="_blank">Bài tập 21</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+</nav>
+<div class="container">
+  <h2>Bài tập 2 – Danh sách công việc</h2>
+
+  <input id="taskInput" placeholder="Nhập công việc">
+  <button onclick="addTask()">Thêm công việc</button>
+
+  <div id="list"></div>
+</div>
+
+<script>
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+function render() {
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+  tasks.forEach((task, index) => {
+    list.innerHTML += `
+      <div class="task">
+        <span>${task}</span>
+        <button onclick="editTask(${index})">Sửa</button>
+        <button onclick="deleteTask(${index})">Xóa</button>
+      </div>
+    `;
+  });
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+
+function addTask() {
+  const value = taskInput.value.trim();
+  if (!value) return;
+  tasks.push(value);
+  taskInput.value = "";
+  render();
+}
+
+function deleteTask(i) {
+  tasks.splice(i, 1);
+  render();
+}
+
+function editTask(i) {
+  const newTask = prompt("Sửa công việc:", tasks[i]);
+  if (newTask) {
+    tasks[i] = newTask;
+    render();
+  }
+}
+
+render();
+</script>
+
+</body>
+</html>

@@ -1,50 +1,124 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bài tập 19 - TODO MATRIX</title>
-  <link rel="stylesheet" href="style.css" />
+<meta charset="UTF-8">
+<title>Trang chủ</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(180deg, #f4f7fb, #eef2f7);
+  min-height: 100vh;
+  color: #2c3e50;
+}
+
+nav {
+  background: white;
+  padding: 14px;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+nav a {
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: #e8f0fe;
+  color: #2c3e50;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  background: #dbe7fd;
+}
+
+.hero {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.hero-box {
+  background: white;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 30px;
+  padding: 40px;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  align-items: center;
+}
+
+.hero-box img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #e8f0fe;
+  margin: auto;
+}
+
+.hero-info h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.hero-info p {
+  font-size: 16px;
+  margin: 6px 0;
+  color: #555;
+}
+
+
+@media (max-width: 768px) {
+  .hero-box {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-box img {
+    width: 150px;
+    height: 150px;
+  }
+}
+</style>
 </head>
+
 <body>
-  <main class="container">
-    <aside class="info">
-      <img src="avartar.png" alt="Avatar" />
-      <h2>Nguyễn Thành Phát</h2>
-      <p>MSSV: <strong id="mssv">231A010406</strong></p>
-    </aside>
 
-    <section class="board">
-      <h1>TODO MATRIX</h1>
+<nav>
+  <a href="index.html">Trang chủ</a>
+  <a href="baitap1.html">Bài tập 1</a>
+  <a href="baitap2.html">Bài tập 2</a>
+  <a href="baitap3.html">Bài tập 3</a>
+  <a href="https://phatnguyenn23-sudo.github.io/baitap21/" target="_blank">Bài tập 21</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+</nav>
 
-      <form id="taskForm">
-        <input type="text" id="taskName" placeholder="Tên công việc..." required />
-        <select id="priority">
-          <option value="1">1 - Quan trọng & Khẩn cấp</option>
-          <option value="2">2 - Quan trọng / Không khẩn cấp</option>
-          <option value="3">3 - Không quan trọng / Khẩn cấp</option>
-          <option value="4">4 - Không quan trọng / Không khẩn cấp</option>
-        </select>
-        <button type="submit">Thêm</button>
-      </form>
+<section class="hero">
+  <div class="hero-box">
+    <img src="image/avatar.jpg" alt="Avatar">
 
-      <div class="matrix">
-        <div class="box" id="p1">
-          <h3>Quan trọng & Khẩn cấp</h3>
-        </div>
-        <div class="box" id="p2">
-          <h3>Quan trọng - Không khẩn cấp</h3>
-        </div>
-        <div class="box" id="p3">
-          <h3>Không quan trọng - Khẩn cấp</h3>
-        </div>
-        <div class="box" id="p4">
-          <h3>Không quan trọng - Không khẩn cấp</h3>
-        </div>
-      </div>
-    </section>
-  </main>
+    <div class="hero-info">
+      <h1>Nguyễn Thành Phát</h1>
+      <p><b>MSSV:</b> 231A010406</p>
+      <p><b>Môn học:</b> Lập Trình Web</p>
+ 
 
-  <script src="script.js" defer></script>
+      
+    </div>
+  </div>
+</section>
+
 </body>
 </html>

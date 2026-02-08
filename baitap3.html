@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Bài tập 3 - Game đoán số</title>
+
+<style>
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BODY */
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #fdfcfb, #e2ebf0);
+  min-height: 100vh;
+}
+
+/* MENU */
+nav {
+  background: #2c3e50;
+  padding: 12px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: #3498db;
+  transition: 0.3s;
+  font-size: 14px;
+}
+
+nav a:hover {
+  background: #1abc9c;
+}
+
+/* CONTAINER */
+.container {
+  max-width: 450px;
+  margin: 30px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  text-align: center;
+}
+
+/* TITLE */
+h2 {
+  margin-bottom: 20px;
+  color: #2c3e50;
+}
+
+/* INPUT */
+input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+/* BUTTON */
+button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #e67e22;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #d35400;
+}
+
+/* MESSAGE */
+#message {
+  margin-top: 15px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+#count {
+  margin-top: 5px;
+  color: #555;
+}
+
+/* FIREWORK */
+.firework {
+  width: 14px;
+  height: 14px;
+  background: radial-gradient(circle, #ff7675, #d63031);
+  border-radius: 50%;
+  margin: 25px auto;
+  animation: boom 1s infinite;
+}
+
+@keyframes boom {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(6);
+    opacity: 0;
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  button {
+    width: 100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+<nav>
+  <a href="index.html">Trang chủ</a>
+  <a href="baitap1.html">Bài tập 1</a>
+  <a href="baitap2.html">Bài tập 2</a>
+  <a href="baitap3.html">Bài tập 3</a>
+  <a href="https://phatnguyenn23-sudo.github.io/baitap21/" target="_blank">Bài tập 21</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<div class="container">
+  <h2>Game đoán số (1 – 100)</h2>
+
+  <input id="guess" placeholder="Nhập số từ 1 đến 100">
+  <button onclick="check()">Đoán</button>
+
+  <p id="message"></p>
+  <p id="count"></p>
+  <div id="firework"></div>
+</div>
+
+<script>
+const secret = Math.floor(Math.random() * 100) + 1;
+let tries = 0;
+
+function check() {
+  const value = Number(guess.value);
+
+  // Validate input
+  if (!Number.isInteger(value) || value < 1 || value > 100) {
+    message.textContent = "Vui lòng nhập số từ 1 đến 100";
+    return;
+  }
+
+  tries++;
+  count.textContent = "Số lần thử: " + tries;
+
+  if (value > secret) {
+    message.textContent = "Quá cao";
+  } else if (value < secret) {
+    message.textContent = "Quá thấp";
+  } else {
+    message.textContent = "🎉 Chính xác!";
+    firework.innerHTML = "<div class='firework'></div>";
+  }
+}
+</script>
+
+</body>
+</html>
